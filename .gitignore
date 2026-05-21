@@ -1,0 +1,6 @@
+*.zip
+dashboard/PS2Desktop.API/bin/
+dashboard/PS2Desktop.API/obj/
+dashboard/PS2Desktop.API/.vs/
+dashboard/tailadmin-vuejs-1.0.0/node_modules/
+dashboard/tailadmin-vuejs-1.0.0/.vscode/
