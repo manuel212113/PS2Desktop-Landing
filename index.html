@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="PS2 Dash - La comunidad de homebrew para PlayStation 2. Descarga juegos, ISOs y temas OPL.">
+    <meta name="keywords" content="PS2, PlayStation 2, Homebrew, OPL, Open PS2 Loader, Descargas, Juegos, Temas">
+    <meta name="author" content="PS2 Dash">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PS2 Dash">
+    <meta property="og:title" content="PS2 Dash - Hub Comunitario de Homebrew para PS2">
+    <meta property="og:description"
+        content="Tu centro de descargas para juegos, ISOs y temas OPL. Construido por y para la comunidad.">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PS2 Dash - Hub Comunitario de Homebrew para PS2">
+    <meta name="twitter:description"
+        content="Tu centro de descargas para juegos, ISOs y temas OPL.">
+
+    <title>PS2 Dash - Hub de Homebrew para PlayStation 2</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0078F2;
+            --primary-light: #1a8aff;
+            --bg-white: #fff;
+            --bg-card: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #e2e8f0;
+            --navbar-bg: rgba(255, 255, 255, .85);
+            --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --accent-glow: rgba(0, 120, 242, 0.25);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-white);
+            color: var(--text-primary);
+            line-height: 1.6
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color)
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-decoration: none;
+            color: inherit
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 500;
+            transition: color .2s
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary)
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .9rem;
+            transition: all .2s
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px var(--accent-glow)
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            margin: 5px 0;
+            border-radius: 2px;
+            transition: .3s
+        }
+
+        .nav-github {
+            color: var(--text-secondary);
+            transition: color .2s, transform .2s;
+            display: flex
+        }
+
+        .nav-github:hover {
+            color: var(--text-primary);
+            transform: scale(1.1)
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 60px;
+            overflow: hidden
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden
+        }
+
+        .hero-gradient {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 120, 242, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 120, 242, 0.04) 0%, transparent 30%);
+            animation: gradientShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate(5%, 5%) rotate(5deg);
+            }
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(var(--border-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.4;
+            mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 70%);
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(0, 120, 242, 0.08);
+            border: 1px solid rgba(0, 120, 242, 0.2);
+            border-radius: 100px;
+            font-size: .85rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 24px
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary), #0055aa);
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 40px var(--accent-glow);
+        }
+
+        .hero-logo {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), #66b0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 32px
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: .95rem;
+            text-decoration: none;
+            transition: all .25s;
+            cursor: pointer;
+            border: none
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow)
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color)
+        }
+
+        .btn-secondary:hover {
+            background: #eef2f6;
+            transform: translateY(-2px);
+            border-color: var(--text-secondary)
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            font-size: .85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color)
+        }
+
+        .code-window {
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .code-window.large {
+            max-width: 100%;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            gap: 12px;
+        }
+
+        .code-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%
+        }
+
+        .dot.red {
+            background: #ff5f56
+        }
+        .dot.yellow {
+            background: #ffbd2e
+        }
+        .dot.green {
+            background: #27c93f
+        }
+
+        .code-title {
+            font-size: .8rem;
+            color: #8b949e;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: #8b949e;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            transition: all .2s;
+            display: flex
+        }
+
+        .copy-btn:hover {
+            color: #c9d1d9;
+            background: rgba(255, 255, 255, .05)
+        }
+
+        .code-content {
+            padding: 20px 24px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .85rem;
+            line-height: 1.7;
+            color: #c9d1d9
+        }
+
+        .code-content code {
+            white-space: pre;
+        }
+
+        .code-comment {
+            color: #8b949e;
+            font-style: italic
+        }
+
+        .code-keyword {
+            color: #ff7b72
+        }
+
+        .code-string {
+            color: #a5d6ff
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 12px
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color)
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px
+        }
+
+        .feature-card {
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            transition: all .3s
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .06)
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 16px
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 16px
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .9rem;
+            color: var(--text-secondary)
+        }
+
+        .check {
+            color: var(--primary);
+            font-weight: 700
+        }
+
+        .comparison-table-wrapper {
+            overflow-x: auto;
+            border-radius: 18px;
+            border: 1px solid var(--border-color)
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .9rem
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color)
+        }
+
+        .comparison-table th {
+            background: var(--bg-card);
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .comparison-table td {
+            background: var(--bg-white)
+        }
+
+        .comparison-table th.highlight {
+            background: rgba(0, 120, 242, .08);
+            color: var(--primary)
+        }
+
+        .comparison-table td.highlight {
+            background: rgba(0, 120, 242, .03)
+        }
+
+        .badge-free {
+            background: rgba(0, 120, 242, .1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: .8rem;
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .check-icon {
+            color: #16a34a;
+            font-weight: 700
+        }
+
+        .cross-icon {
+            color: #dc2626;
+            font-weight: 700
+        }
+
+        .limited {
+            color: #d97706;
+            font-size: .85rem
+        }
+
+        .quickstart-tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 24px
+        }
+
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: .9rem;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: var(--font-sans)
+        }
+
+        .tab-btn:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-primary)
+        }
+
+        .tab-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(0, 120, 242, .08)
+        }
+
+        .quickstart-content {
+            max-width: 700px;
+            margin: 0 auto
+        }
+
+        .tab-content {
+            display: none
+        }
+
+        .tab-content.active {
+            display: block
+        }
+
+        .quickstart-ports {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 32px
+        }
+
+        .port-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            transition: all .2s
+        }
+
+        .port-card:hover {
+            border-color: var(--primary)
+        }
+
+        .port-icon {
+            font-size: 1.5rem;
+        }
+
+        .port-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .port-name {
+            font-size: .8rem;
+            color: var(--text-secondary)
+        }
+
+        .port-info code {
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary)
+        }
+
+        .tech-grid {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .tech-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all .3s;
+            width: 120px
+        }
+
+        .tech-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary)
+        }
+
+        .tech-item span {
+            font-size: .85rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--text-secondary)
+        }
+
+        .community-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center
+        }
+
+        .community-text h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 16px
+        }
+
+        .community-text p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 1.05rem
+        }
+
+        .community-stats {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 32px
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary)
+        }
+
+        .stat-label {
+            font-size: .85rem;
+            color: var(--text-secondary)
+        }
+
+        .community-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .community-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 32px
+        }
+
+        .contribution-guide h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px
+        }
+
+        .contribution-guide ol {
+            list-style-position: inside;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .contribution-guide li {
+            font-size: .95rem;
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, .02);
+            border-radius: 8px
+        }
+
+        .contribution-guide li strong {
+            color: var(--text-primary)
+        }
+
+        .footer {
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border-color)
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 48px;
+            flex-wrap: wrap;
+            margin-bottom: 40px
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 18px;
+        }
+
+        .footer-name {
+            font-size: 1.1rem;
+            font-weight: 700
+        }
+
+        .footer-tagline {
+            font-size: .85rem;
+            color: var(--text-secondary)
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 48px;
+            flex-wrap: wrap
+        }
+
+        .footer-column h4 {
+            font-size: .9rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary)
+        }
+
+        .footer-column a {
+            display: block;
+            font-size: .85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color .2s
+        }
+
+        .footer-column a:hover {
+            color: var(--primary)
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            font-size: .85rem;
+            color: var(--text-secondary)
+        }
+
+        .footer-bottom a {
+            color: var(--primary);
+            text-decoration: none
+        }
+
+        .footer-badges {
+            display: flex;
+            gap: 16px;
+            align-items: center
+        }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .screenshot-img {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,.06);
+            cursor: pointer;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .screenshot-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 40px rgba(0,0,0,.12);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0,0,0,.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 8px 60px rgba(0,0,0,.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 32px;
+            color: white;
+            font-size: 3rem;
+            font-weight: 300;
+            cursor: pointer;
+            line-height: 1;
+            transition: opacity .2s;
+        }
+
+        .lightbox-close:hover {
+            opacity: .7;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--navbar-bg);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 16px 24px;
+                border-bottom: 1px solid var(--border-color);
+                gap: 16px
+            }
+
+            .nav-links.active {
+                display: flex
+            }
+
+            .mobile-menu-btn {
+                display: block
+            }
+
+            .nav-cta {
+                display: none
+            }
+
+            .community-content {
+                grid-template-columns: 1fr
+            }
+
+            .comparison-table {
+                font-size: .8rem
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px 14px
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "PS2 Dash",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Windows",
+        "description": "Hub comunitario de homebrew para PlayStation 2. Descarga juegos, ISOs y temas OPL.",
+        "author": {
+            "@type": "Organization",
+            "name": "PS2 Dash Community"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-text" style="font-weight: 800; font-size: 1.3rem; color: #5b7a9e;">PS2 Dash</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#juegos">Juegos</a>
+                <a href="#temas">Temas OPL</a>
+                <a href="#admin">Admin</a>
+                <a href="#stack">Stack</a>
+                <a href="#descarga">Descargar</a>
+            </div>
+            <a href="#descarga" class="nav-cta">Descargar</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+            <div class="hero-grid"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-badge">
+                <span class="badge-icon">🎮</span>
+                <span>.NET 10 · WPF · MVVM · PostgreSQL</span>
+            </div>
+            <div class="hero-logo" style="background: none; box-shadow: none; width: auto; height: auto; font-size: 4rem; font-weight: 800; color: #5b7a9e; border-radius: 0; animation: float 3s ease-in-out infinite;">PS2 Dash</div>
+            <h1 class="hero-title">
+                Gestor de Contenido<br>
+                <span class="gradient-text">Homebrew para PS2</span>
+            </h1>
+            <p class="hero-subtitle">
+                Aplicación de escritorio Windows para descubrir, descargar y gestionar
+                juegos, ISOs y temas OPL. Conecta con la comunidad, valora y comparte.
+            </p>
+            <div class="hero-buttons" style="margin-top: 32px;">
+                <a href="#descarga" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Descargar App
+                </a>
+            </div>
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span class="badge-emoji">🆓</span>
+                    <span>100% Gratis</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="badge-emoji">📖</span>
+                    <span>Código Abierto</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="badge-emoji">🎮</span>
+                    <span>Homebrew PS2</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="badge-emoji">🪟</span>
+                    <span>Windows WPF</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="capturas" style="padding: 100px 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Capturas de la App</h2>
+                <p class="section-subtitle">Así se ve PS2 Dash en acción</p>
+            </div>
+            <div class="screenshot-grid">
+                <img src="02_home.png" alt="Pantalla de inicio" class="screenshot-img" onclick="openLightbox(this.src)">
+                <img src="04_juegos.png" alt="Catálogo de juegos" class="screenshot-img" onclick="openLightbox(this.src)">
+                <img src="07_detalle_juego.png" alt="Detalle de juego" class="screenshot-img" onclick="openLightbox(this.src)">
+            </div>
+            <div style="display: flex; justify-content: center; margin-top: 24px;">
+                <div class="screenshot-img" style="display: flex; align-items: center; justify-content: center; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; cursor: pointer; width: 300px; height: 180px;" onclick="openVideoLightbox('ps2dash.mp4')">
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 8px;">▶</div>
+                        <div style="font-size: .9rem; color: var(--text-secondary); font-weight: 600;">Ver video</div>
+                    </div>
+                </div>
+            </div>
+            <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+                <span class="lightbox-close">&times;</span>
+                <img class="lightbox-content" id="lightbox-img">
+                <video class="lightbox-content" id="lightbox-video" muted playsinline controls style="display: none;"></video>
+            </div>
+        </div>
+    </section>
+
+    <section id="juegos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Catálogo de Juegos y Juegos</h2>
+                <p class="section-subtitle">Explora cientos de títulos con carátulas, videos y descarga directa</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Búsqueda y Filtros</h3>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Búsqueda con debounce (400ms)</li>
+                        <li><span class="check">✓</span> Filtro por género</li>
+                        <li><span class="check">✓</span> Orden por fecha / nombre</li>
+                        <li><span class="check">✓</span> Paginación integrada</li>
+                        <li><span class="check">✓</span> Vista en cuadrícula</li>
+                        <li><span class="check">✓</span> Tamaño de tarjetas ajustable</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖼️</div>
+                    <h3>Carátulas Dinámicas</h3>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Carátulas 2D y 3D</li>
+                        <li><span class="check">✓</span> Transición hover entre variantes</li>
+                        <li><span class="check">✓</span> Gallery de fondos por juego</li>
+                        <li><span class="check">✓</span> Caché inteligente LRU</li>
+                        <li><span class="check">✓</span> Placeholder para sin portada</li>
+                        <li><span class="check">✓</span> Imagen en memoria + disco</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📽️</div>
+                    <h3>Reproductor de Video</h3>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Trailers vía YouTube</li>
+                        <li><span class="check">✓</span> Motor VLC integrado</li>
+                        <li><span class="check">✓</span> Reproducción en ventana</li>
+                        <li><span class="check">✓</span> Splash animado MP4</li>
+                        <li><span class="check">✓</span> Sin dependencia externa</li>
+                        <li><span class="check">✓</span> Video en detalle de ítem</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Interacción</h3>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Sistema de rating 5 estrellas</li>
+                        <li><span class="check">✓</span> Voto por usuario</li>
+                        <li><span class="check">✓</span> Favoritos persistente</li>
+                        <li><span class="check">✓</span> Descarga vía MediaFire</li>
+                        <li><span class="check">✓</span> Metadatos completos</li>
+                        <li><span class="check">✓</span> Región, resolución, widescreen</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="temas" style="border-top: 1px solid var(--border-color); padding: 100px 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Temas OPL</h2>
+                <p class="section-subtitle">Personaliza tu Open PS2 Loader con temas creados por la comunidad</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Explorar Temas</h3>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Galería con vista de tarjetas</li>
+                        <li><span class="check">✓</span> Búsqueda por nombre</li>
+                        <li><span class="check">✓</span> Ordenación多种</li>
+                        <li><span class="check">✓</span> Vista detalle completa</li>
+                        <li><span class="check">✓</span> Totalmente GRATIS</li>
+                        <li><span class="check">✓</span> Totalmente GRATIS</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Detalle del Tema</h3>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Descripción completa</li>
+                        <li><span class="check">✓</span> Lista de características</li>
+                        <li><span class="check">✓</span> Video trailer promocional</li>
+                        <li><span class="check">✓</span> Rating y favoritos</li>
+                        <li><span class="check">✓</span> Enlace de descarga</li>
+                        <li><span class="check">✓</span> Precio: GRATIS</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖥️</div>
+                    <h3>Compatibilidad</h3>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Open PS2 Loader (OPL)</li>
+                        <li><span class="check">✓</span> Fácil instalación</li>
+                        <li><span class="check">✓</span> Sin config adicional</li>
+                        <li><span class="check">✓</span> Plug and play</li>
+                        <li><span class="check">✓</span> Comunidad activa</li>
+                        <li><span class="check">✓</span> Actualizaciones frecuentes</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Temas + Juegos</h3>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Mismo sistema de ratings</li>
+                        <li><span class="check">✓</span> Mismos filtros de búsqueda</li>
+                        <li><span class="check">✓</span> Navegación unificada</li>
+                        <li><span class="check">✓</span> Apariencia consistente</li>
+                        <li><span class="check">✓</span> Cards con hover y skeleton</li>
+                        <li><span class="check">✓</span> Diseño responsive</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stack">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Stack Tecnológico</h2>
+                <p class="section-subtitle">Construido con tecnologías modernas y robustas</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg" alt=".NET" width="48" height="48" loading="lazy">
+                    <span>.NET 10</span>
+                </div>
+                <div class="tech-item">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" width="48" height="48" loading="lazy">
+                    <span>C#</span>
+                </div>
+                <div class="tech-item">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" width="48" height="48" loading="lazy">
+                    <span>PostgreSQL</span>
+                </div>
+                <div class="tech-item">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="#0078F2">
+                        <path d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <span>Supabase</span>
+                </div>
+                <div class="tech-item">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nuget/nuget-original.svg" alt="NuGet" width="48" height="48" loading="lazy">
+                    <span>NuGet</span>
+                </div>
+                <div class="tech-item">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" width="48" height="48" loading="lazy">
+                    <span>GitHub</span>
+                </div>
+            </div>
+            <div style="margin-top: 48px; text-align: center;">
+                <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 24px;">Librerías Principales</h3>
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <span style="padding: 8px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; font-size: .85rem; font-weight: 500;">Npgsql</span>
+                    <span style="padding: 8px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; font-size: .85rem; font-weight: 500;">LibVLCSharp</span>
+                    <span style="padding: 8px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; font-size: .85rem; font-weight: 500;">YoutubeExplode</span>
+                    <span style="padding: 8px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; font-size: .85rem; font-weight: 500;">Google.Apis.Auth</span>
+                    <span style="padding: 8px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; font-size: .85rem; font-weight: 500;">Newtonsoft.Json</span>
+                    <span style="padding: 8px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; font-size: .85rem; font-weight: 500;">WebView2</span>
+                    <span style="padding: 8px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; font-size: .85rem; font-weight: 500;">Flyleaf.FFmpeg</span>
+                    <span style="padding: 8px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; font-size: .85rem; font-weight: 500;">DI (MS.Ext)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="descarga">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Descargar PS2 Dash</h2>
+                <p class="section-subtitle">Disponible próximamente</p>
+            </div>
+            <div class="quickstart-content">
+                <div class="tab-content active" id="binary">
+                    <div class="code-window large">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="code-title">Descarga Directa</span>
+                            <button class="copy-btn" data-copy="binary-code" title="Copiar">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre class="code-content" id="binary-code"><code><span class="code-comment"># Requisitos del sistema:</span>
+<span class="code-comment">• Windows 10 u 11 (64-bit)</span>
+<span class="code-comment">• .NET 10.0 Desktop Runtime</span>
+<span class="code-comment">• Conexión a Internet</span>
+<span class="code-comment">• Cuenta Google (opcional)</span>
+
+<span class="code-comment"># Próximamente: Descarga directa del instalador</span>
+
+<span class="code-comment"># La app se conecta a Supabase (PostgreSQL en la nube)</span>
+<span class="code-comment"># No requiere configuración de base de datos local</span></code></pre>
+                    </div>
+                </div>
+            </div>
+            <div class="quickstart-ports">
+                <div class="port-card">
+                    <div class="port-icon">🎮</div>
+                    <div class="port-info">
+                        <span class="port-name">Juegos</span>
+                        <code>+500 títulos</code>
+                    </div>
+                </div>
+                <div class="port-card">
+                    <div class="port-icon">🎨</div>
+                    <div class="port-info">
+                        <span class="port-name">Temas OPL</span>
+                        <code>+100 temas</code>
+                    </div>
+                </div>
+                <div class="port-card">
+                    <div class="port-icon">⭐</div>
+                    <div class="port-info">
+                        <span class="port-name">Ratings</span>
+                        <code>Sistema 5★</code>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="community">
+        <div class="container">
+            <div class="community-content">
+                <div class="community-text">
+                    <h2>Únete a la Comunidad</h2>
+                    <p>PS2 Dash es construido por y para la comunidad homebrew de PlayStation 2.</p>
+                    <div class="community-stats">
+                        <div class="stat">
+                            <span class="stat-value">100%</span>
+                            <span class="stat-label">Gratis</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">🎮</span>
+                            <span class="stat-label">PS2</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">🪟</span>
+                            <span class="stat-label">Windows</span>
+                        </div>
+                    </div>
+                    <div class="community-links">
+                        <a href="#descarga" class="btn btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Descargar App
+                        </a>
+                    </div>
+                </div>
+                <div class="community-card">
+                    <div class="contribution-guide">
+                        <h3>¿Consultas?</h3>
+                        <p style="color: var(--text-secondary); font-size: .95rem; line-height: 1.7;">
+                            Si tienes preguntas o sugerencias, no dudes en contactar a la comunidad.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-name" style="font-weight: 800; color: #5b7a9e;">PS2 Dash</span>
+                    <p class="footer-tagline">Hub Comunitario de Homebrew para PS2</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>App</h4>
+                        <a href="#juegos">Juegos</a>
+                        <a href="#temas">Temas OPL</a>
+                        <a href="#admin">Administración</a>
+                        <a href="#descarga">Descargar</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Más</h4>
+                        <a href="#">Documentación</a>
+                        <a href="#">Contacto</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Hecho con ❤️ por la <a href="#">Comunidad PS2 Dash</a></p>
+                <div class="footer-badges">
+                    <span>© 2026 PS2 Dash</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openLightbox(src) {
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            img.style.display = 'block';
+            document.getElementById('lightbox-video').style.display = 'none';
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openVideoLightbox(src) {
+            const video = document.getElementById('lightbox-video');
+            video.src = src;
+            video.style.display = 'block';
+            document.getElementById('lightbox-img').style.display = 'none';
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            video.play();
+            setTimeout(() => video.pause(), 5000);
+        }
+
+        function closeLightbox() {
+            const video = document.getElementById('lightbox-video');
+            video.pause();
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-copy');
+                    const codeEl = document.getElementById(targetId);
+                    if (codeEl) {
+                        const text = codeEl.textContent;
+                        navigator.clipboard.writeText(text).then(() => {
+                            const original = this.innerHTML;
+                            this.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                            setTimeout(() => { this.innerHTML = original; }, 2000);
+                        });
+                    }
+                });
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        if (window.innerWidth <= 768) {
+                            document.getElementById('navLinks').classList.remove('active');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
